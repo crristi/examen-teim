@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulator Examen TEIM - Toate Întrebările</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 850px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 5px; }
+        .instructions { text-align: center; color: #7f8c8d; margin-top: 0; margin-bottom: 25px; }
+        .question-box { margin-bottom: 25px; padding: 20px; border-left: 5px solid #3498db; background: #fafbfc; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .question-text { font-weight: bold; margin-bottom: 12px; font-size: 1.1em; color: #2c3e50; }
+        .option-label { display: block; padding: 10px; margin: 6px 0; cursor: pointer; border-radius: 4px; transition: background 0.2s; }
+        .option-label:hover { background-color: #f1f2f6; }
+        .option-label input { margin-right: 12px; transform: scale(1.1); vertical-align: middle; }
+        .check-btn { background-color: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 12px; transition: background 0.2s; }
+        .check-btn:hover { background-color: #2980b9; }
+        .feedback { margin-top: 12px; font-weight: bold; font-size: 1em; display: none; padding: 12px; border-radius: 6px; }
+        .feedback.success { display: block; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .feedback.error { display: block; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        hr { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
+    </style>
+    <script>
+        function verifica(id, corect, textCorect) {
+            var options = document.getElementsByName('q' + id);
+            var feedback = document.getElementById('f' + id);
+            var ales = -1;
+            for (var i = 0; i < options.length; i++) {
+                if (options[i].checked) { ales = i; break; }
+            }
+            if (ales === -1) {
+                feedback.className = "feedback error";
+                feedback.innerHTML = "Te rog să selectezi un răspuns mai întâi!";
+                return;
+            }
+            if (ales === corect) {
+                feedback.className = "feedback success";
+                feedback.innerHTML = "✓ Corect!";
+            } else {
+                feedback.className = "feedback error";
+                feedback.innerHTML = "✗ Greșit! Răspunsul corect este: " + textCorect;
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Simulator Chestionar Examen TEIM</h1>
+    <p class="instructions">Bifează răspunsul corect și apasă pe butonul de verificare de sub fiecare întrebare din cele 161 existente!</p>
+    <hr>
+    
+    <div id="quiz-placeholder"></div>
+</div>
+
+<script>
+const quizQuestions = [
+{id:1, q:"1. Care dintre enunţurile de mai jos defineşte cel mai bine aşchierea:", o:["Prelucrarea formei unui semifabricat prin modelare la cald;","Prelucrarea formei unui semifabricat prin reacţii chimice;","Prelucrarea formei unui semifabricat prin îndepărtearea unor straturi sub formă de aşchii."], c:2},
+{id:2, q:"2. Care dintre procedeele de mai jos nu are legătură cu aşchierea:", o:["Rectificarea;","Lustruirea;","Honuirea."], c:1},
+{id:3, q:"3. Prin ce se poate caracteriza prelucrarea de strunjire:", o:["Mişcarea de rotaţie a sculei;","Mişcarea de rotaţie a piesei;","Mişcarea de avans a piesei."], c:1},
+{id:4, q:"4. Care dintre enunţurile de mai jos este corect:", o:["Aşchia alunecă pe faţa de aşezare principală;","Aşchia alunecă pe faţa de degajare;","Aşchia alunecă pe faţa de aşezare secundară."], c:1},
+{id:5, q:"5. La strunjirea suprafeţelor cilindrice, pe ce direcţie forţa de aşchiere ia valori maxime:", o:["Pe direcţia axială;","Pe direcţia verticală;","Pe direcţia radială."], c:1},
+{id:6, q:"6. Care este rolul principal al păpuşii mobile:", o:["Ajută la fixarea cuţitelor de strung;","Sprijinirea pieselor lungi;","Sprijinirea pieselor scurte şi grele."], c:1},
+{id:7, q:"7. La realizarea suprafeţelor conice, cuţitul scurt trebuie să aibă o mişcare de avans:", o:["Pe direcţia radială;","Pe direcţia axială;","Atât pe direcţia radială, cât şi pe direcţia axială, rotind sania port-cuţit."], c:2},
+{id:8, q:"8. La frezare, mişcarea principală este:", o:["Rotaţia frezei;","Rotaţia piesei;","Translaţia piesei sau a sculei."], c:0},
+{id:9, q:"9. Pentru realizarea unor suprafeţe plane înclinate, cum se procedează:", o:["Se înclină piesa, iar scula realizează o suprafaţă plană verticală sau orizontală;","Se înclină capul port-sculă;","Ambele situaţii sunt posibile."], c:2},
+{id:10, q:"10. Frezele sunt scule de aşchiere care au:", o:["Un singur tăiş principal;","Unul sau mai multe tăişuri principale;","Mai multe tăişuri principale."], c:2},
+{id:11, q:"11. Frezarea se poate realiza:", o:["In sens opus avansului;","In sensul avansului;","Atât în sensul avansului, cât şi în sens opus avansului."], c:2},
+{id:12, q:"12. Pe ce utilaj scula are o miscare de aşchiere verticala:", o:["Pe maşina de mortezat;","Pe şeping;","Pe maşina de rabotat."], c:0},
+{id:13, q:"13. Ce anume diferenţiază şepingul raboteză:", o:["Mişcarea principală este realizată de piesă;","Mişcarea principală este realizată de sculă;","Tipul de suprafeţe realizate prin aşchiere."], c:1},
+{id:14, q:"14. La găurire burghiul se aseamănă cel mai bine cu:", o:["Cuţitul utilizat la strunjire;","Freza disc utilizată la frezare;","Alezorul utilizat la alezare."], c:0},
+{id:15, q:"15. Filetarea suprafeţelor cilindrice exterioare se realizează cu:", o:["Alezoare;","Tarozi;","Filiere."], c:2},
+{id:16, q:"16. Operaţia de alezare realizează:", o:["Prelucrarea de precizie a suprafeţelor cilindrice exterioare;","Prelucrarea de precizie a unor suprafeţe obţinute prin burghiere;","Adâncirea unor găuri sau canale."], c:1},
+{id:17, q:"17. Prin micro-rectificare se realizează:", o:["Corectarea unor suprafeţe sau cote realizate greşit;","Precizii dimensionale ridicate şi o calitate superioară a suprafeţelor;","O detensionare prin aşchiere realizată după un tratament termic."], c:1},
+{id:18, q:"18. La rectificare sunt utilizate ca scule de aşchiere:", o:["Freze speciale;","Paste abrazive;","Pietrele abrazive."], c:2},
+{id:19, q:"19. Sculele utilizate la rectificare se aseamănă cel mai mult cu:", o:["Frezele;","Cuţitele de mortezat;","Tarozii."], c:0},
+{id:20, q:"20. Considerând ca criteriu densitatea aparentă, carpenul este considerat:", o:["Lemn uşor;","Lemn greu;","Lemn mediu."], c:1},
+{id:21, q:"21. Din punct de vedere al conductibilităţii termice lemnul uscat este:", o:["Bun conducător de căldură;","Slab conducător de căldură;","Un izolator perfect."], c:1},
+{id:22, q:"22. Ce sunt furnirele tehnice:", o:["Produse din lemn obţinute prin stratificare;","Produse din lemn obţinute prin aglomerare, utilizând lianţi;","Produse din lemn obţinute prin derulare centrică."], c:2},
+{id:23, q:"23. Care este ordinea corectă în fluxul tehnologic de prelucrare a furnirelor:", o:["Secţionare, cojire, treatment termic;","Tratament termic, cojire, secţionare;","Cojire, tratament termic, secţionare."], c:1},
+{id:24, q:"24. Care dintre proprietăţile de mai jos aseamănă cel mai mult lemnul de placaj:", o:["Higroscopicitatea;","Contragerea totală;","Căldura specifică şi conductibilitatea termică;"], c:2},
+{id:25, q:"25. Placajele cu un numar mare of straturi de furnire au raportul dintre rezistanţa longitudinală şi transversală:", o:["Între 5-10;","Mai mare decât 10;","Tinde către 1."], c:2},
+{id:26, q:"26. Ce este urelitul:", o:["Un utilaj pentru realizarea falţurilor;","Un adeziv utilizat la realizarea placajelor;","O substanţă utilizată la plastifierea buştenilor."], c:1},
+{id:27, q:"27. Presiunea utilizată la presarea placajelor este de ordinul:", o:["1 torr;","1 MPa;","1 KN/m2."], c:1},
+{id:28, q:"28. Pentru debitarea cherestelei se pot utiliza:", o:["Fierăstraie cu panglică;","Fierăstraie circulare;","Ambele tipuri de fierăstraie."], c:2},
+{id:29, q:"29. Prin ce operaţie de prelucrare mecanică se realizează o grosime constantă a reperului pe toată lungimea:", o:["Prin îndreptare;","Prin rindeluire;","Prin frezare."], c:1},
+{id:30, q:"30. Rindeluirea cu doi arbori verticali nu poate realiza:", o:["Profilarea canturilor;","Profile uluc-lambă;","Corpuri de revoluţie."], c:2},
+{id:31, q:"31. Frezele cu coadă lucrează la turaţii:", o:["Foarte mici: 100 rot/min","Medii 1000-5000 rot/min;","Foarte mari peste 12000 rot/min."], c:2},
+{id:32, q:"32. La strunjirea pieselor lungi din lemn, cum este fixată piesa:", o:["Doar în păpuşa fixă;","Doar în păpuşa mobilă;","În păpuşa fixă şi în cea mobilă."], c:2},
+{id:33, q:"33. Care dintre operaţiile de mai jos nu este utilizată la prelucrarea lemnului:", o:["Strunjirea;","Cepuirea;","Alezarea."], c:2},
+{id:34, q:"34. Cum pot fi definite mai corect materialele plastice:", o:["Substanţe macromoleculare în permanenţă plastice;","Substanţe macromoleculare ce într-un anumit stadiu sunt plastice;","Substanţe compozite prelucrate la cald."], c:1},
+{id:35, q:"35. Densitatea maselor plastice este situată în intervalul:", o:["0,9-4,5 kg/cm3;","0,9-2,2 kg/dm3;","1,5-2,6 kg/dm5."], c:1},
+{id:36, q:"36. Care dintre proprietăţile de mai jos ale materialelor plastice este considerat un mare dezavantaj fată de alte materiale:", o:["Rezistenţa mecanică;","Antifricţiunea;","Stabilitatea termică redusă."], c:2},
+{id:37, q:"37. Prelucrarea primară a maselor plastice se face prin procedee precum:", o:["Turnare liberă, turnare în forme;","Injectare în matriţe, suflare, tragere în fire;","Turnare în cochile, tragere în folii."], c:1},
+{id:38, q:"38. Obţinerea unei piese din material plastic în matriţe presupune:", o:["Incălzirea materialului şi curgerea liberă în matriţă;","Dizolvarea materialului şi injectarea lui în matriţă;","Incălzirea materialului şi injectarea sub presiune în matriţă."], c:2},
+{id:39, q:"39. Costurile maşinilor de injectat mase plastice sunt:", o:["Funcţie de complexitatea utilajului, dar nu foarte mari.","Foarte mici;","Foarte mari."], c:2},
+{id:40, q:"40. Matriţele de injecţie presupun:", o:["Oţel de calitate şi costuri mari de realizare;","Materiale obişnuite, costuri medii;","Materiale de calitate, costuri reduse de producţie."], c:0},
+{id:41, q:"41. După turnare o piesa din plastic:", o:["Are formă finită şi poate fi utilizată;","Trebuie verificată;","De regulă, trebuie debavurată de coadă şi bavuri."], c:2},
+{id:42, q:"42. Pungile din plastic sunt realizate prin:", o:["Suflare;","Injectare;","Tragere."], c:0},
+{id:43, q:"43. Suflarea este operaţia realizată prin:", o:["Suflarea, cu ajutorul unui curent de aer, a materialului pe pereţii unei matriţe;","Trecerea prin materialul fluid al unui curent de aer care-l umflă;","Topirea materialului cu ajutorul unui curent de aer cald."], c:0},
+{id:44, q:"44. Subţierea sau tragerea în fire presupune:", o:["Trecerea materialului plastic fluid printr-o filieră;","Trecerea materialului topit printr-un orificiu circular;","Trecerea la rece a materialului solid printr-o matriţă cu orificii."], c:0},
+{id:45, q:"45. La obţinerea pieselor prin injecţie din materiale plastice nu este posibilă:", o:["Obţinerea de piese mixte sau în culori diferite;","Obţinerea de găuri şi filete;","Realizarea de grosimi ale pereţilor sub 0,5 mm."], c:2},
+{id:46, q:"46. Materialele compozite sunt materiale realizate:", o:["Thin injectarea pe o piesă finită a unei alte piese din plastic;","Prin formarea unui ansamblu de două sau mai multe piese din plastic;","Prin formarea unui material din două sau mai multe componente, unul având rol de rezistenţă."], c:2},
+{id:47, q:"47. Materialele compozite nu sunt armate, de regulă, cu:", o:["Fibre de carbon sau de sticlă;","Oxizi de aluminiu, carburi de siliciu;","Oţel laminat, plastic injectat."], c:2},
+{id:48, q:"48. Lemnul poate fi înlocuit printr-un material compozit MCPA armat cu:", o:["Caolin, cretă, fibre de lemn;","Fibre şi bile de sticlă;","Fibre de carbon şi oţel."], c:0},
+{id:49, q:"49. Pentru armarea compozitelor termoplastice cel mai des se utilizează:", o:["Fibrele de sticlă şi de carbon;","Caolinul şi alumina;","Lignina prelucrată."], c:0},
+{id:50, q:"50. Care este categoria de fibră de sticlă cu rezistenţă maximă de tracţiune:", o:["Sticla E;","Sticla A;","Sticla S."], c:2},
+{id:51, q:"51. Care din următoarele proprietăţi nu este specifică fibrelor de sticlă:", o:["Rezistenţă şi rigiditate mare;","Rezistenţa mare la şocuri;","Greutate redusă."], c:1},
+{id:52, q:"52. Diametrele firelor de sticlă variază între:", o:["0,05-0,07 mm;","100-200 micrometri;","10-13 micrometri."], c:2},
+{id:53, q:"53. Fibrele scurte sunt tăiate la dimensiuni pentru a fi injectate. Intervalul optim pentru raportul lungime/diametru este:", o:["10-20;","35-70;","50-100."], c:2},
+{id:54, q:"54. Rezistenţa compozitului creşte cu cantitatea de fibre până la ce procent:", o:["20%;","30%;","25%."], c:1},
+{id:55, q:"55. Utilizarea microsferelor de sticlă conferă materialului compozit ca principal avantaj:", o:["Este un procedeu mult mai ieftin;","Se obţin produse cu o estetică specială;","Vâscozitatea la injectare e mai mică şi se pot realiza piese cu pereţi subţiri."], c:2},
+{id:56, q:"56. Concasoarele realizează procesul de mărunţire prin:", o:["Contact cinetic;","Compresie şi frecare;","Tăiere."], c:1},
+{id:57, q:"57. Gradul de mărunţire este grosier dacă i este:", o:["Între 5-20;","Între 10-15;","Mai mic de 5."], c:2},
+{id:58, q:"58. Blindajul concasoarelor cu fălci este realizat din:", o:["Oţel manganos;","Fontă;","Oţel inox."], c:0},
+{id:59, q:"59. Concasorul conic, comparativ cu concasorul cu fălci, are ca avantaj:", o:["O construcţie mai simplă;","Preţ de cost redus;","Funcţionare mai liniştită."], c:2},
+{id:60, q:"60. Morile cu ciocane realizează mărunţirea prin:", o:["Strivirea materialelor dure;","Ciocnirea materialelor;","Tăierea materialelor."], c:1},
+{id:61, q:"61. La separarea după grosime se folosesc site cu orificii:", o:["Triunghiulare;","Circulare;","Dreptunghiulare."], c:2},
+{id:62, q:"62. Separarea seminţelor după lăţime se realizează pe site:", o:["Prevăzute cu ondulaţii;","Cu orificii triunghiulare;","Cu orificii circulare."], c:2},
+{id:63, q:"63. Separarea seminţelor după lungime se face cu ajutorul:", o:["Maşinilor cu mai multe site;","Cilindrilor cu alveole;","Maşinilor cu site cu orificii pătrate."], c:1},
+{id:64, q:"64. Viteza de plutire a unei particule depinde de:", o:["Dimensiunile particulei;","Formă, aspect şi greutate specifică;","Factorii externi din timpul măsurătorii."], c:1},
+{id:65, q:"65. Separarea pe baza culorii exterioare se face cu ajutorul unor:", o:["Senzori magnetici şi foto;","Senzori infraroşu şi acţionări mecanice;","Senzori foto şi jet de aer."], c:2},
+{id:66, q:"66. Cum pot fi separate seminţele cu cute şi pori:", o:["Cu separatorul cu ace;","Cu ajutorul pulberilor feroase şi electromagneţilor;","Cu ajutorul curenţilor de aer."], c:1},
+{id:67, q:"67. Pentru separarea seminţelor de in şi cânepă se utilizează:", o:["Buraratul;","Separatorele cu curenţi de aer;","Sitele plane dispuse în cascadă."], c:0},
+{id:68, q:"68. Cicloanele sunt utilizate pentru:", o:["Separarea prafului din amestec;","Separarea pulberilor de aer;","Separarea particulelor cu viteze de plutire diferite."], c:1},
+{id:69, q:"69. Pentru sortarea produselor de măciniş sunt utilizate:", o:["Site oscilante cu orificii triunghiulare;","Separatoare pneumatice;","Site cu mişcare plană."], c:2},
+{id:70, q:"70. In cazul secţiilor mari de producţie, făina este depozitată în:", o:["Magazii mari în saci;","Cutii şi pungi;","Celule de siloz."], c:2},
+{id:71, q:"71. Din ce este format amestecul numit opăreală (dulce):", o:["Făină şi apă clocotită;","Drojdie, zahăr şi apă fierbinte;","Sare, drojdie şi apă clocotită."], c:0},
+{id:72, q:"72. Cum produce drojdia, prin fermentare, afânarea aluatului:", o:["Extinderea rapidă a volumului prin înmulțire;","Organizarea aluatului prin acid lactic;","Prin înmulţire şi producere de CO2."], c:2},
+{id:73, q:"73. Care este concentraţia de sare optimă în raport cu masa de făină:", o:["1,2-1,7%;","0,5%;","1,5-3%."], c:0},
+{id:74, q:"74. Care este efectul sării în concentraţie mai mică de 0,5% asupra drojdiei de bere:", o:["Stimulează dezvoltarea acesteia;","Inhibă dezvoltarea acesteia;","Nu influenţează dezvoltarea acesteia."], c:0},
+{id:75, q:"75. Aluatul din făină de grâu este preparat prin metoda directă:", o:["Într-o singură fază, prin amestecarea tuturor ingredientelor;","În două faze succesive, utilizand maia;","În trei faze succesive."], c:0},
+{id:76, q:"76. La dozarea volumică se folosesc însăşi cuvele frământătoarelor, făina ocupând 40 la suta din volum. Dacă greutatea este identică, înseamnă că:", o:["Făina albă are o greutate specifică mai mare;","Făina neagră are o greutate specifică mai mică;","Făina neagră are o greutate specifică mai mare."], c:2},
+{id:77, q:"77. Procesul de frământare al aluatului presupune:", o:["Temperaturi de cel puţin 10 grade C;","Temperaturi situate între 28-30 grade C;","Temperaturi în intervalul 35-40 grade C."], c:1},
+{id:78, q:"78. Divizarea aluatului are loc:", o:["Între predospire şi dospire;","După fermentarea aluatului;","După frământarea aluatului."], c:1},
+{id:79, q:"79. Frământătorul cu braţ cu mişcare complexă face parte din categoria:", o:["Frământătoarelor cu acţiune continuă;","Frământătoarelor cu acţiune discontinuă;","Din ambele categorii."], c:1},
+{id:80, q:"80. Predospirea are ca scop:", o:["Refacerea structurii glutenului după divizare;","Operaţia pregătitoare necesară pentru pregătirea formelor de modelare;","Acomodarea materialului la temperaturi mai ridicate;"], c:0},
+{id:81, q:"81. Dospirea finală presupune un regim termic situat în intervalul:", o:["30-35 grade C;","45-50 grade C;","35-40 grade C."], c:0},
+{id:82, q:"82. Procesul de dospire finală poate fi realizat:", o:["Doar în mod discontinuu, în încăperi speciale;","Pe sisteme de dospitoare de tip tunel;","Ambele situaţii sunt posibile."], c:2},
+{id:83, q:"83. Utilizarea congelării aluatului, poate fi practicată la realizarea:", o:["Cozonacilor;","Covrigilor săraţi;","Pastelor făinoase."], c:0},
+{id:84, q:"84. Procesul de coacere a pâinii se realizează la temperaturi:", o:["110-180 grade C;","180-200 grade C;","210-260 grade C."], c:2},
+{id:85, q:"85. Care este umiditatea miezului pâinii după răcire:", o:["Aproximativ 50%;","42-45%;","35-40%."], c:1},
+{id:86, q:"86. La ce temperaturi încetează procesele biologice în aluat:", o:["Peste 35 grade C;","Peste 50 grade C;","Peste 60 grade C."], c:2},
+{id:87, q:"87. Care este cantitatea de apă pierdută de aluat în procesul de coacere:", o:["5%;","10%;","15%."], c:1},
+{id:88, q:"88. Ce cuptoare pot fi utilizate şi pentru dospirea finală la 35-40 grade C:", o:["Cuptoare Siemens-Martin;","Cuptoarele cu leagăne;","Cuptoarele electrice cu vatra."], c:2},
+{id:89, q:"89. Care este avantajul principal în cazul utilizării în cuptoare a radiaţiilor infraroşii:", o:["Calitatea superioară a produselor;","Scurtarea timpului de coacere;","Temperatura ridicată din camera de coacere."], c:1},
+{id:90, q:"90. Cuptoarele cu microunde au ca sursă de căldură:", o:["Radiaţii electromagnetice de frecvenţă foarte mare;","Radiaţii de frecvenţă foarte mică;","Curenţi de aer cald."], c:0},
+{id:91, q:"91. Desciorchinarea are ca scop:", o:["Zdrobirea strugurilor şi eliminarea mustului;","Separarea părţilor vegetale;","Eliminarea pieliţelor."], c:1},
+{id:92, q:"92. Mustul ravac este produs în faza de:", o:["Presare;","Deschirchinare;","Zdrobire."], c:2},
+{id:93, q:"93. Procesul de fermentare are o durată mai mare pentru producerea:", o:["Vinului roşu;","Vinului roze;","Vinului alb."], c:0},
+{id:94, q:"94. Din punct de vedere al standardelor, care dintre vinuri este considerat de calitate:", o:["Vinul de masă superior;","Vinul brut;","Vinul marcat VDOC."], c:2},
+{id:95, q:"95. La care dintre tehnologiile de vinificaţie întâlnim fermentaţia malo-lactică:", o:["In procesul de obţinerea a vinului alb;","In procesul de obţinerea a vinului roşu;","In procesul de obţinerea a vinului spumos;"], c:1},
+{id:96, q:"96. Strugurii utilizaţi pentru producerea vinurilor sunt caracterizaţi prin:", o:["Dimensiuni mici ale boabelor;","Dimensiuni mari ale boabelor;","Rezistenţă mare la temperaturi scăzute."], c:0},
+{id:97, q:"97. Utilajele centrifugale cu şocuri se caracterizează prin:", o:["Calitate sporită a mustului;","Turaţii mici;","Turaţii mari."], c:2},
+{id:98, q:"98. Din 100g zaharuri mustul produce 47g alcool. Ce cantitate minima e necesară pentru un vin cu 11.8 la suta alcool?", o:["22,8%;","28,14%;","24,74%."], c:2},
+{id:99, q:"99. Temperaturile optime de fermentare la vinuri trebuie:", o:["Sa fie mai mici la vinurile albe;","Să fi mai mici la vinurile roşii;","Nu are importanţă."], c:0},
+{id:100, q:"100. Faza de macerare este specifică:", o:["Producerii vinurilor albe;","Producerii vinurilor roşii;","In ambele situaţii."], c:1},
+{id:101, q:"101. Care dintre materiale de mai jos nu este un aliaj al fierului cu carbonul:", o:["Fonta;","Oţelul inox;","Fierul tehnic;"], c:2},
+{id:102, q:"102. Unitatea de bazǎ de preparare a fontei este:", o:["Cuptorul Siemens-Martin;","Furnalul;","Convertizorul LD."], c:1},
+{id:103, q:"103. Basin ce proprietate importantǎ se diferenţiazǎ oţelul inox de oţelul obişnuit:", o:["Culoarea;","Rezistenţa la coroziune;","Punctul de topire."], c:1},
+{id:104, q:"104. Care dintre proprietǎţile de mai jos diferenţiazǎ cel mai mult fonta de oţel:", o:["Prelucrabilitatea;","Rezistenţa la forfecare;","Rezistenţa la coroziune."], c:0},
+{id:105, q:"105. Cum se pot elimina certain metale ce influenţeazǎ negativ calitatea oţelului:", o:["Utilizând oxigenul în procesul de elaborare;","Utilizǎnd carbonul în procesul de elaborare;","Utilizǎnd cocsul în procesul de elaborare."], c:0},
+{id:106, q:"106. Care sunt dezavantajele procedeului LD:", o:["Calitatea oţelului este necorespunzǎtoare;","Se eliminǎ mult praf în timpul elaborǎrii;","Timpul de elaborare este Microsoft mare."], c:1},
+{id:107, q:"107. Utilizarea arcului electric la elaborarea oţelului prezintǎ avantaje precum:", o:["Este un procedeu ieftin şi nu utilizeazǎ materiale auxiliare;","Este un procedeu cu randament ridicat, iar calitatea oţelurilor este superioarǎ;","Este foarte rapid şi cu consumuri electrice mici."], c:1},
+{id:108, q:"108. Consumul specific de metal variazǎ în intervalul c=1080-1100 kg/t. Care e cantitatea minimă de metal pentru 10 tone oţel:", o:["15 tone;","11 tone;","10 600 kg."], c:1},
+{id:109, q:"109. Care din variantele de mai jos pot fi considerate elemente de aliere:", o:["Cr, Ni, Co, W, Mo;","Ca, Ni, Co, Mo, S;","P, N, Co, W, Mo."], c:0},
+{id:110, q:"110. Fontele oglindǎ conţin în cantitate mare urmǎtorul element:", o:["Siliciu;","Mangan;","Fosfor."], c:1},
+{id:111, q:"111. Legea lui Hooke este valabilǎ în:", o:["Zona de propoţionalitate;","Zona de curgere;","Zona de rupere."], c:0},
+{id:112, q:"112. În ce zonǎ a furnalului se elaboreazǎ fonta:", o:["Pântecele furnalului;","Gura furnalului;","Creuzetul furnalului."], c:2},
+{id:113, q:"113. Cum se pot intensifica procese metalurgice din furnal:", o:["Crescând temperatura şi utilizând oxigen;","Scǎzând presiunea aerului suflat în furnal;","Crescând cantitatea de fondanţi."], c:0},
+{id:114, q:"114. Pentru turnarea lingourilor mici se utilizeazǎ:", o:["Turnarea directǎ;","Turnarea continuǎ;","Turnarea indirectǎ."], c:2},
+{id:115, q:"115. Pentru a turna un numǎr de 15 piese se utilizează:", o:["Forme temporare;","Cochile;","Forme semipermanente."], c:0},
+{id:116, q:"116. Cristalizatorul este întâlnit în procesul tehnologic de:", o:["Elaborare a oţelului;","Turnare continuǎ;","Turnare în vid."], c:1},
+{id:117, q:"117. Un convertizor de 100 t produce 90-100 tone otel pe ora. Consumul e 50-53 Nm3 pe t. Care e cantitatea minima de oxigen:</br>", o:["108 000 m3/zi;","127 200 m3/zi;","5 300 m3/zi."], c:0},
+{id:118, q:"118. Consumul de cocs este mai mare la:", o:["Elaborarea fontelor albe;","Elaborarea oţelului;","Elaborarea fontelor cenuşii."], c:2},
+{id:119, q:"119. Care dintre minereurile de mai jos au cel mai mare conţinut de Fe:", o:["Ankeritul;","Hematita;","Limonitul."], c:1},
+{id:120, q:"120. Cum se numeşte partea superioarǎ a unui lingou ce prezintǎ defecte şi trebuie înlǎturatǎ:", o:["Maselotǎ;","Coadǎ;","Zgurǎ."], c:0},
+{id:121, q:"121. Ce fel de structurǎ au materialele supuse prelucrǎrilor de deformare plasticǎ:", o:["Structurǎ cristalinǎ;","Structurǎ amorfǎ;","Structurǎ compozitǎ."], c:0},
+{id:122, q:"122. Particulele materialului deformat plastic se vor deplasa:", o:["Pe direcţii aleatorii;","Pe direcţia forţelor de presiune aplicate;","Pe direcţia pe care rezistenţele sunt minime."], c:2},
+{id:123, q:"123. Laminarea se realizeazǎ prin trecerea semifabricatului prin:", o:["Spaţiul limitat de doi cilindri;","Matriţe care îi modificǎ forma;","Spaţiul dintre ciocan şi nicovalǎ."], c:0},
+{id:124, q:"124. Care dintre semifabricatele de mai jos au lǎţimile maxime:", o:["Bramele;","Platinele;","Blumurile."], c:0},
+{id:125, q:"125. Ce reprezintǎ eboşa:", o:["Un produs secundar la laminarea tablelor;","Un produs intermediar la laminarea ţevilor;","O sculǎ utilizatǎ la extrudare."], c:1},
+{id:126, q:"126. La laminarea ţevilor, ce tip de cilindri sunt utilizaţi în faza a doua:", o:["Cilindri transversali;","Cilindri bitronconici;","Cilindri calibraţi."], c:2},
+{id:127, q:"127. Forjarea liberǎ trebuie precedatǎ de:", o:["Încǎlzire omogenǎ la temperaturile stabilite;","Tratamente speciale;","Nu este nevoie de nici o operaţie pregǎtitoare."], c:0},
+{id:128, q:"128. Operaţia de forjare prin care se obţin piese de secţiune mare şi înǎlţime micǎ se numeşte:", o:["Gâtuire;","Retezare;","Refulare."], c:2},
+{id:129, q:"129. Forjarea în matriţe creşte faţǎ de forjarea liberǎ coeficientul de utilizare a metalului:", o:["De la 40% la 60%;","De la 35% la 70%;","De la 50% la 80%."], c:2},
+{id:130, q:"130. Ce anume reprezintǎ bavurile:", o:["Excesul de material ce iese dupǎ forjarea în matriţe;","Excesul de material ce rǎmâne dupǎ ştanţare;","Excesul de material ce rǎmâne dupǎ extrudare."], c:0},
+{id:131, q:"131. Matriţarea pe prese se realizeazǎ cu viteze ale berbecului:", o:["Mici, 0,3-0,4 m/s;","Mari, 5-7 m/s;","Conteazǎ doar forţa."], c:0},
+{id:132, q:"132. Operaţia de extrudare presupune:", a:["Pǎtrunderea materialului într-o matriţǎ;","Trecerea materialului printr-o matriţǎ;","Trecerea materialului printre doi cilindri."], o:["Pǎtrunderea materialului într-o matriţǎ;","Trecerea materialului printr-o matriţǎ;","Trecerea materialului printre doi cilindri."], c:1},
+{id:133, q:"133. Sârmele se obţin prin:", o:["Ambutisare;","Extrudare;","Trefilare."], c:2},
+{id:134, q:"134. Ambutisarea este operaţia prin care sunt prelucrate:", o:["Piesele turnate;","Ţevile;","Tablele."], c:2},
+{id:135, q:"135. Prin sudurǎ se poate realiza:", o:["Un ansamblu din mai multe piese, nedemontabil;","Un ansamblu de mai multe piese demontabil;","Asamblarea unor piese din materiale diferite."], c:0},
+{id:136, q:"136. Electrozii fuzibili sunt confecţionaţi din:", o:["Grafit;","Wolfram;","Metalul care se sudeazǎ."], c:2},
+{id:137, q:"137. Sudarea electricǎ se face cu:", o:["Electrozi fuzibili înveliţi;","Electrozi fuzibili neînveliţi;","Electrozi din cǎrbune."], c:0},
+{id:138, q:"138. Sudarea în mediu protector de gaze se face utilizând:", o:["Bioxidul de sulf;","Oxigenul;","Argonul."], c:2},
+{id:139, q:"139. Sudarea electricǎ prin presiune utilizeazǎ:", o:["Curenţi mari şi tensiuni mari;","Curenţi foarte mari şi tensiuni mici;","Curenţi foarte mici şi tensiuni foarte mari."], c:1},
+{id:140, q:"140. Sudarea prin puncte are la bazǎ încǎlzirea termicǎ prin:", o:["Inducţie;","Microunde;","Efect Joule."], c:2},
+{id:141, q:"141. Care din urmǎtoarele tehnologii nu sunt conexe cu sudarea:", o:["Lipirea prin presare;","Tǎierea metalelor prin mijloace termice;","Sudarea materialelor plastice."], c:0},
+{id:142, q:"142. Sudarea cu arc electric se realizeazǎ la tensiuni situate între:", o:["55-60 V;","10-15 V;","20-30 V."], c:2},
+{id:143, q:"143. Intensitatea arcului electric trebuie sǎ respecte condiţia:", o:["Sǎ fie proporţionalǎ cu diametrul electrozilor utilizaţi;","Sǎ fie proporţionalǎ cu viteza de sudare;","Sǎ fie invers proporţionalǎ cu tensiunea electricǎ a arcului."], c:0},
+{id:144, q:"144. Care dintre urmǎtoarele suduri nu sunt întâlnite:", o:["Sudura în V;","Sudura în Z;","Sudura în K."], c:1},
+{id:145, q:"145. Sudarea prin puncte se face cu:", o:["Electrozi fuzibili înveliţi;","Electrozi fuzibili neînveliţi;","Electrozi din cupru."], c:2},
+{id:146, q:"146. Care din utilajele de mai jos nu sunt utilizate la sudarea cu arc electric:", o:["Transformatoarele;","Convertizoarele;","Tunurile de electroni."], c:2},
+{id:147, q:"147. Învelişul electrozilor are anumite funcţii, care dintre cele de mai jos nu se regǎsesc:", o:["Funcţia de ionizare şi purificare;","Funcţie de catalizator;","Funcţia de aliere şi purificare."], c:1},
+{id:148, q:"148. Care este formula chimicǎ a acetilenei:", o:["C3H3;","CH4;","C2H2."], c:2},
+{id:149, q:"149. Sulfitarea este utilizată la:", o:["Tratarea apelor;","Limpezirea vinurilor;","Epurarea apelor."], c:1},
+{id:150, q:"150. Vinul ravac se obţine din:", o:["Must ravac;","Struguri albi;","Struguri roşii după fermentare."], c:0},
+{id:151, q:"151. Burba se găseşte în:", o:["Must sau vin;","Apă netratată;","În minereuri."], c:0},
+{id:152, q:"152. Drojdia de bere este utilizată:", o:["În tehnologia de panificaţie;","În tehnologia de vinificaţie;","În ambele tehnologii."], c:2},
+{id:153, q:"153. Când oxigenul este factor negativ:", o:["La tăierea metalelor cu flacără;","La producerea vinurilor albe;","La elaborarea oţelului în convertizoare LD."], c:1},
+{id:154, q:"154. Transformarea zaharurilor în alcool şi CO2 este întâlnită în:", o:["Tehnologiile de panificaţie;","Tehnologiile de vinificaţie;","În ambele tehnologii."], c:2},
+{id:155, q:"155. Pentru obţinerea vinului alb care din fracţiile mustului reprezintă o valoare mai mica de 5 la suta:", o:["Mustul ravac;","Mustul de primă presă;","Mustul la a treia presă;"], c:2},
+{id:156, q:"156. La elaborarea fontei costurile sunt: 48 la suta minereuri, 40 la suta cocs. Care este influenţa scumpirii cu 15 la suta a cocsului:", o:["Creşterea costurilor cu 14%;","Creşterea costurilor cu 10%;","Creşterea costurilor cu 6%;"], c:2},
+{id:157, q:"157. Durata de frământare a aluatului este condiţionată de:", o:["Timpul când curba de rezistenţă atinge un moment echivalent cu 500 UB;","Calitatea drojdiilor;","Timpul când curba de rezistenţă scade sub un moment echivalent cu 500 UB;"], c:2},
+{id:158, q:"158. Ce tipuri de suprafeţe obţinute prin aşchiere sunt dificil de rectificat:", o:["Suprafeţele plane;","Suprafeţele cilindrice;","Suprafeţele sferice."], c:2},
+{id:159, q:"159. Într-un laminor de tablă diametrul e D=0.8 m, turația n=250 rot/min. În cât timp au fost laminaţi 120 metri de tablă:", o:["11,5 s;","60 s;","0,45 min."], c:0},
+{id:160, q:"160. Dacă forţa de aşchiere este F=120 daN şi viteza v=360 m/min, să se afle puterea utilizată la aşchiere:", o:["5 Kw;","7200 w;","4320 w."], c:1},
+{id:161, q:"161. Dacă consumul specific e q=525 Kj/Kg, câte pâini de 1Kg se pot coace cu 5 Kg lemne care au puterea calorică H=13200 Kj/Kg:", o:["80 buc;","72 buc;","125 buc."], c:2}
+];
+
+const target = document.getElementById('quiz-placeholder');
+
+quizQuestions.forEach((item) => {
+    const box = document.createElement('div');
+    box.className = 'question-box';
+    
+    const txt = document.createElement('div');
+    txt.className = 'question-text';
+    txt.innerText = item.q;
+    box.appendChild(txt);
+    
+    item.o.forEach((opt, idx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'option-label';
+        
+        const inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = 'q' + item.id;
+        
+        lbl.appendChild(inp);
+        lbl.appendChild(document.createTextNode(' ' + opt));
+        box.appendChild(lbl);
+    });
+    
+    const btn = document.createElement('button');
+    btn.className = 'check-btn';
+    btn.innerText = 'Verifică răspunsul';
+    
+    // Generam textul corect pentru feedback-ul de eroare
+    const txtCorect = item.o[item.c];
+    btn.setAttribute('onclick', `verifica(${item.id}, ${item.c}, "${txtCorect.replace(/"/g, '&quot;')}")`);
+    
+    box.appendChild(btn);
+    
+    const fd = document.createElement('div');
+    fd.id = 'f' + item.id;
+    fd.className = 'feedback';
+    box.appendChild(fd);
+    
+    target.appendChild(box);
+});
+</script>
+
+</body>
+</html>
